@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title> داشبورد دانش‌آموز </title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-title">
+            <h1>📚 داشبورد دانش‌آموز</h1>
+           
+        </div>
+        <div id="userProfile" style="display:flex; align-items:center; gap:8px;">
+    <!-- دایره و نام کاربر اینجا اضافه می‌شود -->
+</div>
+
+        <button id="darkModeToggle">🌙 حالت شب</button>
+    </div>
+
+    <div id="content-container">
+        <div class="content-section active-content" id="student-homework">
+            <h2>📌 لیست تکالیف</h2>
+            <div id="homework-list">
+                <!-- لیست تکالیف معلم در اینجا بارگذاری می‌شود -->
+            </div>
+        </div>
+        
+        <hr style="margin: 30px 0; border-color: var(--border-color, #ccc);">
+
+        <div class="content-section" id="student-upload">
+            <h3>📥 ارسال پاسخ تکلیف</h3>
+            <form id="uploadForm">
+                <label for="hw_select">انتخاب تکلیف برای پاسخ:</label>
+                <select id="hw_select" required>
+                    <option value="">-- یک تکلیف را انتخاب کنید --</option>
+                </select>
+                
+                <label for="file_to_upload">انتخاب فایل پاسخ:</label>
+                <input type="file" id="file_to_upload" required>
+                
+                <button type="submit" class="upload-btn">ارسال پاسخ</button>
+                <p id="uploadMessage" style="margin-top: 10px;"></p>
+            </form>
+
+            <hr style="margin: 20px 0;">
+
+            <h3>📝 تاریخچه ارسال‌ها</h3>
+            <div id="uploadHistory">
+                <!-- تاریخچه آپلودها اینجا نمایش داده می‌شود -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌟 لینک به فایل جاوااسکریپت مجزا 🌟 -->
+    <script defer src="student.js"></script>
+</body>
+</html>

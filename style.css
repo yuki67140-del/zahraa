@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center; /* افقی */
+    align-items: center; /* عمودی */
+    min-height: 100vh; /* تضمین می‌کند که حداقل ارتفاع صفحه باشد */
+    margin: 0; /* حاشیه اضافی بدنه را برمی‌دارد */
+    background-color: #f0f2f5; 
+}
+
+.container {
+    position: relative;
+    width: 400px;
+    height: auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.form-box {
+    width: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* پنهان کردن فرم‌ها به صورت پیش‌فرض */
+.form-box:not(.active) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(100%);
+}
+
+/* فعال کردن فرم فعلی */
+.form-box.active {
+    transform: translateX(0);
+}
+
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #ccc;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    padding: 0 45px 0 10px; /* فاصله برای آیکون‌ها */
+    direction: rtl; /* برای راست به چپ کردن متن */
+}
+
+.input-box i {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #aaa;
+}
+
+/* استایل برای آیکون چشم (اضافه شده) */
+.password-box {
+    position: relative;
+}
+
+.show-pass {
+    right: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #888;
+}
+/* تنظیم فاصله ورودی برای فیلدهایی که آیکون چشم دارند */
+.password-box input {
+    padding: 0 45px 0 10px; 
+}
+
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: #3a63d3;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 17px;
+    color: #fff;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #2e54c0;
+}
+
+.link {
+    font-size: 14px;
+    color: #888;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link a {
+    color: #3a63d3;
+    text-decoration: none;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}

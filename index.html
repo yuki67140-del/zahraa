@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ورود و ثبت نام</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+	
+</head>
+<body>
+    <div class="container">
+        <!-- فرم ورود -->
+        <div class="form-box login-form active" id="login-form">
+            <h2>ورود به حساب کاربری</h2>
+            <form id="loginForm"> 
+                <div class="input-box">
+                    <input type="email" name="loginEmail" placeholder="ایمیل" required>
+                    <i class="ri-mail-line"></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" name="loginPassword" placeholder="رمز عبور" required>
+                    <i class="ri-lock-line"></i>
+                </div>
+				
+                <!-- *** دکمه ورود فقط دکمه است و هدایت توسط JS انجام می‌شود *** -->
+                <button type="submit" class="btn" id="loginSubmitBtn">ورود</button>
+            </form>
+            <p class="link">حساب کاربری ندارید؟ <a href="#" onclick="showForm('register-form')">ثبت نام کنید</a></p>
+        </div>
+
+        <!-- فرم ثبت نام -->
+        <div class="form-box" id="register-form">
+            <h2>ثبت نام</h2>
+            <form id="registerForm">
+                <div class="input-box">
+                    <input type="text" name="name" placeholder="نام" required>
+                    <i class="ri-user-line"></i>
+                </div>
+                <div class="input-box">
+                    <input type="email" name="email" placeholder="ایمیل" required>
+                    <i class="ri-mail-line"></i>
+                </div>
+                
+                <div class="input-box password-box">
+                    <input type="password" id="password" placeholder="رمز عبور" required>
+                    <i class="ri-lock-line"></i>
+                </div>
+                
+                <div class="input-box password-box">
+                    <input type="password" id="confirmPassword" placeholder="تکرار رمز عبور" required>
+                    <i class="ri-lock-line"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userRoleSelect">انتخاب نقش:</label>
+                    <select id="userRoleSelect" name="userRole" required >
+                        <option value="" disabled selected>نقش خود را انتخاب کنید</option>
+                        <option value="student">دانش‌آموز</option>
+                        <option value="teacher">معلم</option>
+                    </select>
+                </div><br>
+                
+                <div id="passwordErrorMessage" class="error-message" style="display:none; color: red; margin-top: -10px; margin-bottom: 10px; text-align: right;"></div>
+
+                <button type="submit" class="btn">ثبت نام</button>
+            </form>
+            <p class="link">قبلاً حساب کاربری دارید؟ <a href="#" onclick="showForm('login-form')">وارد شوید</a></p>
+        </div>
+    </div>
+
+    <script src="javascript.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+/* =========================
+   Root Variables
+========================= */
+:root {
+    --primary-color: #3f51b5;
+    --background-color: #f4f7f9;
+    --card-background: #ffffff;
+    --text-color: #212121;
+    --border-color: #e0e0e0;
+}
+
+/* =========================
+   Dark Mode
+========================= */
+body.dark-mode {
+    --background-color: #1a1a2e;
+    --card-background: #1f2840;
+    --text-color: #e0e0e0;
+    --border-color: #3a4764;
+}
+
+/* =========================
+   Global
+========================= */
+body {
+    margin: 0;
+    font-family: Tahoma, Vazirmatn, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    direction: rtl;
+    transition: 0.3s;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+}
+
+/* =========================
+   Top Bar (Header بزرگ‌تر)
+========================= */
+.top-bar {
+    background: var(--card-background);
+    padding: 20px 40px; /* افزایش فضا بالا/پایین و چپ/راست */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse; /* پروفایل راست */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.top-title h1 {
+    margin: 0;
+    font-size: 1.5em; /* بزرگ‌تر */
+}
+
+.top-title span {
+    font-size: 0.95em; /* کمی بزرگ‌تر */
+    color: gray;
+}
+
+/* =========================
+   Profile Circle
+========================= */
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-circle {
+    width: 48px; /* کمی بزرگ‌تر */
+    height: 48px;
+    background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/* =========================
+   Dropdown Profile Menu
+========================= */
+.profile-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    left: auto;
+    width: 200px;
+    background: var(--card-background);
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: right;
+    transition: 0.3s;
+}
+
+.profile-menu a {
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.profile-menu a:hover {
+    background: rgba(63,81,181,0.1);
+}
+
+.profile-menu hr {
+    margin: 5px 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+.profile-menu .logout {
+    color: #f44336;
+}
+
+.profile-menu.active {
+    display: flex;
+}
+
+/* =========================
+   Feature Bar
+========================= */
+.feature-bar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.feature-bar input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* =========================
+   Main Menu (Tabs)
+========================= */
+.main-menu {
+    display: flex;
+    gap: 12px;
+    padding: 0 30px;
+    margin-top: 10px;
+}
+
+.menu-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px;
+    background: var(--card-background);
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    transform: translateY(-2px);
+}
+
+.menu-item.active {
+    outline: 2px solid var(--primary-color);
+    background: rgba(63,81,181,0.1);
+}
+
+/* =========================
+   Content Sections (Cards)
+========================= */
+#content-container {
+    padding: 30px;
+}
+
+.content-section {
+    display: none;
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    animation: fadeUp 0.4s ease;
+}
+
+.active-content {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--border-color);
+}
+
+/* =========================
+   Forms
+========================= */
+label {
+    margin-top: 10px;
+    display: block;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--background-color);
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* =========================
+   Tables
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--background-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: rgba(63,81,181,0.12);
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* =========================
+   Buttons
+========================= */
+button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.save-btn-attendance,
+.save-btn-grade,
+.save-btn-homework {
+    background: linear-gradient(135deg, #3f51b5, #5c6bc0);
+    color: #fff;
+}
+
+/* Attendance buttons */
+.present-btn { background: #e8f5e9; }
+.absent-btn { background: #ffebee; }
+.late-btn { background: #fff3e0; }
+
+.present-btn.active-status {
+    background: #4caf50;
+    color: white;
+}
+.absent-btn.active-status {
+    background: #f44336;
+    color: white;
+}
+.late-btn.active-status {
+    background: #ff9800;
+    color: white;
+}
+
+/* =========================
+   Chart
+========================= */
+.chart-container {
+    display: flex;
+    gap: 10px;
+    height: 200px;
+    margin-top: 20px;
+    align-items: flex-end;
+}
+
+.chart-container div {
+    flex: 1;
+    border-radius: 8px 8px 0 0;
+}

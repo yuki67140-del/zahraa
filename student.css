@@ -1,0 +1,176 @@
+/* ============================================================= */
+/* استایل‌های پایه و حالت روز (Light Mode) */
+/* ============================================================= */
+
+:root {
+    /* متغیرهای حالت روز (پیش‌فرض) */
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --bar-color: #f8f9fa;
+    --border-color: #e0e0e0;
+    --header-bg: #eeeeee;
+    --table-even-bg: #f9f9f9;
+    --hover-bg: #f0f0f0;
+    --content-bg: #ffffff;
+    --upload-btn-color: #007bff;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Tahoma', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ============================================================= */
+/* استایل‌های حالت شب (Dark Mode) - اولویت بالاتر */
+/* ============================================================= */
+
+body.dark-mode {
+    /* تغییر متغیرها برای حالت شب */
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --bar-color: #1f1f1f;
+    --border-color: #2e2e2e;
+    --header-bg: #333333;
+    --table-even-bg: #181818;
+    --hover-bg: #2a2a2a;
+    --content-bg: #1e1e1e;
+    --upload-btn-color: #17a2b8; /* آبی فیروزه‌ای برای تضاد بهتر در شب */
+}
+
+/* اعمال استایل‌ها با استفاده از متغیرها */
+body.dark-mode {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.top-bar {
+    background-color: var(--bar-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar h1, .top-bar span {
+    color: var(--text-color);
+}
+
+#darkModeToggle {
+    background-color: var(--header-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#darkModeToggle:hover {
+    background-color: var(--border-color);
+}
+
+#content-container {
+    padding: 20px;
+}
+
+.content-section, #uploadHistory {
+    background-color: var(--content-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+hr {
+    border-color: var(--border-color);
+    margin: 30px 0;
+}
+
+/* استایل جداول */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    color: var(--text-color);
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 12px 10px;
+    text-align: right;
+}
+
+th {
+    background-color: var(--header-bg);
+    font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--table-even-bg);
+}
+
+tbody tr:hover {
+    background-color: var(--hover-bg);
+}
+
+/* استایل فرم */
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+select, input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--bar-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.upload-btn {
+    background-color: var(--upload-btn-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background-color 0.2s;
+}
+
+.upload-btn:hover {
+    filter: brightness(1.1);
+}
+
+#uploadMessage {
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+.success {
+    background-color: #1e3a23; 
+    color: #a3f1b5;
+    border: 1px solid #4CAF50;
+}
+
+/* استایل تاریخچه آپلود (لیست بولت‌دار) */
+#uploadHistory ul {
+    list-style-type: disc;
+    padding-right: 20px;
+}
+#uploadHistory li {
+    margin-bottom: 8px;
+    border-bottom: 1px dotted var(--border-color);
+    padding-bottom: 5px;
+}

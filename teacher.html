@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد معلم</title>
+    <!-- لینک کردن استایل خارجی -->
+    <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+
+    <!-- ۱. هدر صفحه -->
+<header class="top-bar">
+    <div class="top-title">
+        <h1>پنل مدیریت معلم</h1>
+     
+    </div>
+
+    <!-- پروفایل دایره‌ای -->
+    <div class="profile-wrapper">
+        <div class="profile-circle" id="profileToggle">
+            👤
+        </div>
+
+        <!-- منوی کشویی -->
+        <div class="profile-menu" id="profileMenu">
+            <a href="#">👤 حساب کاربری</a>
+            <a href="#">📞 تماس با ما</a>
+            <a href="#">⚙️ تنظیمات</a>
+            <hr>
+            <a href="#" class="logout">🚪 خروج</a>
+        </div>
+    </div>
+</header>
+
+    
+    <!-- نوار ابزار ویژگی‌های اضافی (ایده های ⭐) -->
+    <div class="feature-bar">
+        <button id="darkModeToggle" class="dark-mode-toggle">🌙 حالت شب</button>
+        <span>🔔 3 اعلان جدید</span>
+        <input type="text" placeholder="🔍 جستجوی دانش‌آموز...">
+    </div>
+
+    <!-- ۲. منوی اصلی معلم (بخش‌ها) -->
+    <nav class="main-menu">
+        <div class="menu-item attendance active" data-section="attendance">🟠 حضور و غیاب</div>
+        <div class="menu-item homework-def" data-section="homework_def">🟣 تعریف تکلیف</div>
+        <div class="menu-item homework-recv" data-section="homework_recv">🔵 دریافت تکالیف</div>
+        <div class="menu-item grades" data-section="grades">🟢 ثبت نمره / کارنامه</div>
+    </nav>
+
+    <!-- ۳. بخش‌های محتوا (همه در یک جا برای سادگی JS) -->
+    <div id="content-container">
+        
+        <!-- بخش حضور و غیاب (🟠) -->
+        <section id="attendance" class="content-section active-content">
+            <h2>🟠 حضور و غیاب</h2>
+            <label for="class-select-att">انتخاب کلاس:</label>
+            <select id="class-select-att">
+                <option>کلاس ۱-الف</option>
+                <option>کلاس ۲-ب</option>
+            </select>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام دانش‌آموز</th>
+                        <th>وضعیت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>سیده زهرا سیدی گلبیز</td>
+                        <td>
+                            <button class="present-btn">حاضر</button>
+                            <button class="absent-btn">غایب</button>
+                            <button class="late-btn">تأخیر</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>ثمین زرین فر</td>
+                        <td>
+                            <button class="present-btn">حاضر</button>
+                            <button class="absent-btn">غایب</button>
+                            <button class="late-btn">تأخیر</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="save-btn-attendance">ذخیره وضعیت</button>
+        </section>
+        
+        <!-- بخش تعریف تکلیف (🟣) -->
+        <section id="homework_def" class="content-section">
+            <h2>🟣 بخش تعریف تکلیف</h2>
+            <form id="homeworkForm">
+                <label for="title">عنوان تکلیف:</label>
+                <input type="text" id="title" name="title" placeholder="مثال: حل تمرینات فصل سوم">
+                
+                <label for="desc">توضیحات:</label>
+                <textarea id="desc" name="desc" placeholder="جزئیات و نکات مهم تکلیف"></textarea>
+                
+                <label for="end-date">تاریخ پایان:</label>
+                <input type="date" id="end-date" name="end-date">
+                
+                <button type="submit" class="save-btn-homework">ثبت تکلیف جدید</button>
+            </form>
+        </section>
+        
+        <!-- بخش دریافت تکالیف (🔵) -->
+        <section id="homework_recv" class="content-section">
+            <h2>🔵 بخش دریافت تکالیف</h2>
+            <div style="margin-bottom: 15px;">
+                <label for="filter-class-recv">فیلتر بر اساس کلاس:</label>
+                <select id="filter-class-recv">
+                    <option>همه کلاس‌ها</option>
+                    <option>کلاس ۱-الف</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام دانش‌آموز</th>
+                        <th>وضعیت ارسال</th>
+                        <th>تاریخ ارسال</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>سیده زهرا سیدی گلبیز</td>
+                        <td><span class="status-sent">ارسال شده</span></td>
+                        <td>۱۴۰۵/۰۱/۰۲</td>
+                        <td><a href="#" class="download-link" target="_blank">📥 دانلود فایل</a></td>
+                    </tr>
+                    <tr>
+                        <td>ثمین زرین فر</td>
+                        <td><span class="status-missing">ارسال نشده</span></td>
+                        <td>۱۴۰۵/۰۱/۰۲</td>
+                        <td>--</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- بخش ثبت نمره / کارنامه (🟢) -->
+        <section id="grades" class="content-section">
+            <h2>🟢 بخش ثبت نمره / کارنامه</h2>
+            <label for="class-select-grade">انتخاب کلاس:</label>
+            <select id="class-select-grade">
+                <option>کلاس ۱-الف</option>
+            </select>
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام دانش‌آموز</th>
+                        <th>تکلیف ۱</th>
+                        <th>تکلیف ۲</th>
+                        <th>نمره نهایی</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>سیده زهرا سیدی گلبیز</td>
+                        <td><input type="number" class="grade-input" value="18" min="0" max="20"></td>
+                        <td><input type="number" class="grade-input" value="19" min="0" max="20"></td>
+                        <td>--</td>
+                    </tr>
+					 <tr>
+                        <td>ثمین زرین فر</td>
+                        <td><input type="number" class="grade-input" value="18" min="0" max="20"></td>
+                        <td><input type="number" class="grade-input" value="19" min="0" max="20"></td>
+                        <td>--</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="save-btn-grade">ذخیره نمرات</button>
+            
+            <!-- ایده ⭐: نمودار نمرات -->
+            <h3 style="margin-top: 30px;">📊 نمودار توزیع نمرات</h3>
+            <div class="chart-container">
+                <div title="نمره ۲۰" style="width: 10%; height: 80%; background-color: #4caf50;"></div>
+                <div title="نمره ۱۸" style="width: 20%; height: 70%; background-color: #8bc34a;"></div>
+                <div title="نمره ۱۵" style="width: 40%; height: 50%; background-color: #ffeb3b;"></div>
+                <div title="نمره ۱۲" style="width: 20%; height: 30%; background-color: #ff9800;"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- لینک کردن اسکریپت خارجی -->
+    <script src="teacher.js"></script>
+</body>
+</html>
+
